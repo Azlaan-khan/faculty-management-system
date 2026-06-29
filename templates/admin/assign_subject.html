@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="assign-subjects">
+    <h2>Assign Subjects to Faculty</h2>
+
+    <form method="POST">
+        <label for="faculty">Select Faculty:</label>
+        <select name="faculty_id" id="faculty" required>
+            {% for faculty in faculties %}
+            <option value="{{ faculty.id }}">{{ faculty.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="course">Select Course:</label>
+        <select name="course_id" id="course" required>
+            {% for course in courses %}
+            <option value="{{ course.id }}">{{ course.title }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Assign</button>
+    </form>
+
+    <h3>Current Assignments</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Faculty</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assign in assignments %}
+            <tr>
+                <td>{{ assign.faculty.name }}</td>
+                <td>{{ assign.course.title }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2">No assignments available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

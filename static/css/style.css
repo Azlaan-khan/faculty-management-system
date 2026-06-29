@@ -1,0 +1,77 @@
+/* Core sidebar styles */
+body {
+    overflow-x: hidden;
+}
+
+#wrapper {
+    display: flex;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    transition: margin 0.25s ease-out;
+    background-color: #343a40; /* Dark background */
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#sidebar-wrapper .list-group-item {
+    border: none;
+    padding: 0.75rem 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#sidebar-wrapper .list-group-item:hover,
+#sidebar-wrapper .list-group-item:focus {
+    color: #fff;
+    background-color: #495057; /* Darker hover */
+    text-decoration: none;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+    flex-grow: 1;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: -250px; /* Hide sidebar */
+}
+
+/* Adjust content wrapper when sidebar is active */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px;
+    }
+}
+
+/* Custom dashboard card styles (from SB Admin 2) */
+.card .border-left-primary {
+    border-left: .25rem solid #4e73df!important;
+}
+.card .border-left-success {
+    border-left: .25rem solid #1cc88a!important;
+}
+.card .border-left-info {
+    border-left: .25rem solid #36b9cc!important;
+}
+.card .border-left-warning {
+    border-left: .25rem solid #f6c23e!important;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}

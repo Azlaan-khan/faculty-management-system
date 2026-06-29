@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - DSEU FMS{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    
+    <div class="p-5 text-center bg-light rounded-3 shadow-sm">
+        
+        <h1 class="display-4 fw-bold">Delhi Skill and Entrepreneurship University</h1>
+        <p class="col-lg-8 mx-auto fs-5 text-muted">
+            Welcome to the
+        </p>
+        <h2 class="display-6">Faculty Management System (FMS)</h2>
+        
+        <hr class="my-4">
+        
+        <p class="lead col-lg-8 mx-auto">
+            The comprehensive platform to streamline academic administration, 
+            course management, and attendance tracking.
+        </p>
+        
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4 mt-3">
+            <i class="bi bi-box-arrow-in-right me-2"></i> Login
+        </a>
+    </div>
+    
+</div>
+{% endblock %}

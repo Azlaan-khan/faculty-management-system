@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Log Attendance{% endblock %}
+
+{% block content %}
+<h1 class="mt-4 mb-4">Log Class Attendance</h1>
+
+<div class="row">
+    <div class="col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">Submit New Log</h6>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('faculty_attendance') }}">
+                    <div class="mb-3">
+                        <label for="course_id" class="form-label">Course</label>
+                        <select class="form-select" id="course_id" name="course_id" required>
+                            <option value="" selected disabled>Choose a course...</option>
+                            {% for course in my_courses %}
+                            <option value="{{ course.id }}">{{ course.course_code }} - {{ course.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date of Class</label>
+                        <input type="date" class="form-control" id="date" name="date" value="{{ today }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="topic_covered" class="form-label">Topic(s) Covered</label>
+                        <textarea class="form-control" id="topic_covered" name="topic_covered" rows="3" placeholder="e.g., Chapter 4: Database Normalization, Lab 2..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Log</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">My Submission History</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Topic</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in my_logs %}
+                            <tr>
+                                <td>{{ log.date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ log.course.course_code }}</td>
+                                <td>{{ log.topic_covered|truncate(50) }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center">You have no logs.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}endblock %}

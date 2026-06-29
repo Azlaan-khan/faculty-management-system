@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>
+        Have questions or need assistance?  
+        Reach out to us through the following details or fill out the contact form below.
+    </p>
+
+    <div class="contact-info">
+        <p><strong>University:</strong> Delhi Skill and Entrepreneurship University</p>
+        <p><strong>Email:</strong> support@dseu.ac.in</p>
+        <p><strong>Phone:</strong> +91-9876543210</p>
+        <p><strong>Address:</strong> Sector 9, Dwarka, New Delhi, India</p>
+    </div>
+
+    <form class="contact-form">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+{% endblock %}
